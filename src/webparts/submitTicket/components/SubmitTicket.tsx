@@ -42,6 +42,7 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
       attachImage: undefined,
       displayMessage: '',
       isLoading: false,
+      reasonConcernVal : {key: '', text: ''}
     };
   }
 
@@ -83,11 +84,14 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
     reqBody.append('endDate', this.state.endDate || '');
     reqBody.append('emailTo', this.state.emailTo || '');
     reqBody.append('attachment', this.state.attachImage || '');
+    reqBody.append('reasonConcernVal', this.state.reasonConcernVal.key || '' );
+
     
     const options: IHttpClientOptions = {
       headers: reqHeaders,
       body: reqBody
     };
+
     this.props.context.aadHttpClientFactory
       // Add Client
       .getClient('')
@@ -96,7 +100,7 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
           // Add URL
           .post('', AadHttpClient.configurations.v1, options)
           .then((response: HttpClientResponse) => {
-            console.log(response);
+            console.log("RESPONSE",response);
             if (response.status === 200) {
               this.setState({
                 displayMessage: 'success',
@@ -108,6 +112,7 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
                 emailTo: '',
                 attachImage: undefined,
                 isLoading: false,
+                reasonConcernVal: {key: '', text: ''}
               });
             } else {
               this.setState({
@@ -318,7 +323,7 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
                   </div>
                 }
                 {
-                  (this.state.reasonOneVal.key === "Other (please specify) | Autre (veuillez préciser)" || this.state.reasonOneVal.key === "Report a concern") &&
+                  (this.state.reasonOneVal.key === "Other (please specify) | Autre (veuillez préciser)") &&
                   <div>
                     <TextField
                       label={ this.strings.PageLabel }
@@ -329,6 +334,67 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
                         })
                       }}
                     />
+                   
+                    <TextField
+                      label={this.strings.DescriptionLabel}
+                      multiline
+                      rows={4}
+                      required
+                      className={ styles.inputHolder }
+                      onChange={(e, o) => {
+                        this.setState({
+                          ticketDescription: o,
+                        })
+                      }}
+                    />
+                    <div className={styles.fileHolder}>
+                      <label htmlFor="otherFile">
+                        { this.strings.AttachLabel }
+                      </label>
+                      <input
+                        type="file"
+                        id="otherFile"
+                        onChange={({ target }) => {
+                          this.setState({
+                            attachImage: target.files?.[0],
+                          });
+                        }}
+                      />
+                    </div>
+                  </div>
+                }
+                 {
+                  ( this.state.reasonOneVal.key === "Report a concern") &&
+                  <div>
+                    <TextField
+                      label={ this.strings.PageLabel }
+                      className={ styles.inputHolder }
+                      onChange={(e, o) => {
+                        this.setState({
+                          pageURL: o,
+                        })
+                      }}
+                    />
+                     <Dropdown
+                        label={this.strings.ReasonConcern_SubSection_Title}
+                        required
+                        onChange={(e, o) => {
+                          if(o) {
+                            this.setState({
+                              reasonConcernVal : {key: o?.key as string, text: o?.text as string}
+                            })
+                          }
+                        }}
+                        placeholder={this.strings.ReasonConcern_Placeholder}
+                        options={[
+                          { key: 'A', text: this.strings.ReasonConcern_A },
+                          { key: 'B', text: this.strings.ReasonConcern_B },
+                          { key: 'C', text: this.strings.ReasonConcern_C },
+                          { key: 'D', text: this.strings.ReasonConcern_D },
+                          { key: 'E', text: this.strings.ReasonConcern_E },
+                          { key: 'F', text: this.strings.ReasonConcern_F },
+                        ]}
+                      />
                     <TextField
                       label={this.strings.DescriptionLabel}
                       multiline

@@ -9,4 +9,5 @@ export interface ISubmitTicketState {
   attachImage: undefined | File;
   displayMessage: string;
   isLoading: boolean;
+  reasonConcernVal : {key: string, text: string};
 }

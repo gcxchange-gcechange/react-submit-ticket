@@ -23,6 +23,14 @@ declare interface ISubmitTicketWebPartStrings {
   SelectPlaceHolder: string;
   ProB: string;
   ReasonConcern: string;
+  ReasonConcern_SubSection_Title: string;
+  ReasonConcern_Placeholder: string;
+  ReasonConcern_A: string;
+  ReasonConcern_B: string;
+  ReasonConcern_C: string;
+  ReasonConcern_D: string;
+  ReasonConcern_E: string;
+  ReasonConcern_F: string;
 }
 
 declare module 'SubmitTicketWebPartStrings' {
