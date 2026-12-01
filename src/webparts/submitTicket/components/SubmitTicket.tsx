@@ -318,7 +318,7 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
                   </div>
                 }
                 {
-                  (this.state.reasonOneVal.key === "Other (please specify) | Autre (veuillez préciser)") &&
+                  (this.state.reasonOneVal.key === "Other (please specify) | Autre (veuillez préciser)" || this.state.reasonOneVal.key === "Report a concern") &&
                   <div>
                     <TextField
                       label={ this.strings.PageLabel }
