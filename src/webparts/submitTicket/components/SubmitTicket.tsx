@@ -84,7 +84,7 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
     reqBody.append('endDate', this.state.endDate || '');
     reqBody.append('emailTo', this.state.emailTo || '');
     reqBody.append('attachment', this.state.attachImage || '');
-    reqBody.append('reasonConcernVal', this.state.reasonConcernVal.key || '' );
+    reqBody.append('reasonConcernVal', this.state.reasonConcernVal.key );
 
     
     const options: IHttpClientOptions = {
@@ -423,7 +423,17 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
                     </div>
                   </div>
                 }
-                <input disabled={(this.state.ticketDescription) ? false : true} className={ styles.button } type="submit" value={this.strings.SubmitLabel} />
+
+                <input
+                    disabled={
+                        this.state.reasonOneVal.key === "Report a concern"
+                            ? !this.state.reasonConcernVal.key || !this.state.ticketDescription?.trim()
+                            : !this.state.ticketDescription?.trim()
+                    }
+                    className={styles.button}
+                    type="submit"
+                    value={this.strings.SubmitLabel}
+                />
                 {this.state.isLoading &&
                   <Spinner ariaLive="polite" label={this.strings.LoadingSubmitTicket} ariaLabel={this.strings.LoadingSubmitTicket} size={SpinnerSize.medium} />
                 }
