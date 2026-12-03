@@ -100,7 +100,6 @@ export default class SubmitTicket extends React.Component<ISubmitTicketProps, IS
           // Add URL
           .post('', AadHttpClient.configurations.v1, options)
           .then((response: HttpClientResponse) => {
-            console.log("RESPONSE",response);
             if (response.status === 200) {
               this.setState({
                 displayMessage: 'success',
