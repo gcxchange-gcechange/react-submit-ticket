@@ -23,6 +23,15 @@ define([], function() {
     "LoadingSubmitTicket": "Sending Ticket...",
     "SelectPlaceHolder": "Select an option",
     "ProB":"I am experiencing an issue with my Protected B community",
-    "ReasonConcern":"Report a concern"
+    "ReasonConcern":"Report a concern",
+    "ReasonConcern_SubSection_Title":"What is your main concern?",
+    "ReasonConcern_Placeholder":"Select the option that best describes why you are submitting this report",
+    "ReasonConcern_A":"Security or sensitive information",
+    "ReasonConcern_B":"Privacy or personal information",
+    "ReasonConcern_C":"Official languages",
+    "ReasonConcern_D":"Accessibility",
+    "ReasonConcern_E":"Information management or records",
+    "ReasonConcern_F":"Inappropriate content, conduct, misuse, or another concern",
+
   }
 });

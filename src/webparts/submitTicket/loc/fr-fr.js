@@ -24,5 +24,13 @@ define([], function() {
     "SelectPlaceHolder": "Choisir une option",
     "ProB":"Je rencontre un problème avec ma collectivité Protégé B",
     "ReasonConcern":"Signaler une préoccupation",
+    "ReasonConcern_SubSection_Title":"Quelle est votre principale préoccupation?",
+    "ReasonConcern_Placeholder":"Sélectionnez l’option qui correspond le mieux à la raison pour laquelle vous soumettez ce rapport.",
+    "ReasonConcern_A":"Renseignements sur la sécurité ou de nature délicate",
+    "ReasonConcern_B":"Confidentialité ou renseignements personnels",
+    "ReasonConcern_C":"Langues officielles",
+    "ReasonConcern_D":"Accessibilité",
+    "ReasonConcern_E":"Gestion de l’information ou tenue des dossiers",
+    "ReasonConcern_F":"Contenu ou comportement inapproprié, utilisation abusive ou autre préoccupation",
   }
 });
